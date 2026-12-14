@@ -20,6 +20,7 @@ import os
 
 PICTURE_FILE = "loaf.jpg"
 MAX_BYTES = 1_048_576
+JPEG_MAGIC = b"\xff\xd8\xff"
 
 
 def main() -> None:
@@ -29,6 +30,8 @@ def main() -> None:
         data = f.read()
     if not data:
         raise ValueError("loaf.jpg is empty")
+    if not data.startswith(JPEG_MAGIC):
+        raise ValueError("loaf.jpg is not a JPEG picture")
     if len(data) > MAX_BYTES:
         raise ValueError(f"picture is {len(data)} bytes, over the {MAX_BYTES} cap")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
